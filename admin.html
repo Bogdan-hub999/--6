@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="page-admin">
+    <header class="topbar">
+        <div class="logo">MVC Admin</div>
+        <nav>
+            <a href="index.html">Головна</a>
+            <button id="logoutBtn">Вийти</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="section-header">
+                <h2>Адмін-панель: курси</h2>
+                <button id="openCourseModal">Додати курс</button>
+            </div>
+            <div class="filter-row">
+                <input id="searchInput" type="text" placeholder="Пошук курсу ..." />
+            </div>
+            <div id="adminTable"></div>
+        </section>
+    </main>
+
+    <div id="courseModal" class="modal hidden">
+        <div class="modal-dialog">
+            <h2 id="courseModalTitle">Додати курс</h2>
+            <form id="courseForm">
+                <input type="hidden" name="id" value="" />
+                <label>Назва курсу<input name="title" type="text" required /></label>
+                <label>Опис<input name="description" type="text" required /></label>
+                <div class="modal-actions">
+                    <button type="submit">Зберегти</button>
+                    <button type="button" id="closeCourseModal">Відмінити</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <span>Рольова модель: Admin / User / Guest</span>
+    </footer>
+
+    <script type="module" src="js/controller.js"></script>
+</body>
+</html>

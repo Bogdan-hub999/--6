@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Навчальний MVC додаток</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="page-index">
+    <header class="topbar">
+        <div class="logo">MVC Learning</div>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="#" id="profileLink" class="user-only">Мій кабінет</a>
+            <a href="admin.html" id="adminLink" class="admin-only">Адмін-панель</a>
+            <button id="loginBtn">Увійти</button>
+            <button id="logoutBtn" class="hidden">Вийти</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Ласкаво просимо до MVC додатку</h1>
+            <p>Тут реалізовано ролі (guest/user/admin), CRUD + LocalStorage, та динамічний рендеринг.</p>
+        </section>
+
+        <section id="profileSection" class="card hidden user-only">
+            <h2>Мій профіль</h2>
+            <p id="profileRole">Роль: гість</p>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <h2>Курси</h2>
+                <input id="searchInput" type="text" placeholder="Пошук курсу ..." />
+            </div>
+            <div id="coursesList"></div>
+        </section>
+
+        <section class="card">
+            <h2>Тестування ролей</h2>
+            <p>Оберіть роль (для швидкого тесту, але реальна система працює через логін):</p>
+            <select id="roleSwitcher">
+                <option value="guest">guest</option>
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+            </select>
+            <button id="applyRole">Застосувати роль</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>MVC Практична робота №5</span>
+    </footer>
+
+    <!-- Login modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-dialog">
+            <h2>Вхід</h2>
+            <form id="loginForm">
+                <label>Логін<input name="username" type="text" required /></label>
+                <label>Пароль<input name="password" type="password" required /></label>
+                <div class="modal-actions">
+                    <button type="submit">Увійти</button>
+                    <button type="button" id="closeLogin">Скасувати</button>
+                </div>
+            </form>
+            <p class="hint">admin/admin або user/user</p>
+        </div>
+    </div>
+
+    <script type="module" src="js/controller.js"></script>
+</body>
+</html>

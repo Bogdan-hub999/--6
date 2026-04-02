@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --text: #1c1f26;
+  --accent: #0057d9;
+  --danger: #e63946;
+  --muted: #5f6772;
+}
+body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); }
+.topbar { background: #0b2f56; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; }
+.topbar .logo { font-weight: 700; font-size: 1.1rem; }
+.topbar nav a, .topbar nav button { margin-left: 10px; color: white; border: 0; background: transparent; text-decoration: none; cursor: pointer; font-size: 0.95rem; }
+.topbar nav button:hover, .topbar nav a:hover { text-decoration: underline; }
+.container { max-width: 1000px; margin: 20px auto; padding: 0 12px; }
+.card { background: var(--card); border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 8px rgba(20,30,45,0.1); }
+.hero h1 { margin: 0 0 8px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; }
+.section-header input { width: 300px; padding: 8px; border-radius: 6px; border: 1px solid #bfc9d5; }
+.section-header button, .filter-row button { border: 0; border-radius: 6px; padding: 8px 14px; background: var(--accent); color: white; cursor: pointer; }
+.filter-row { margin: 10px 0; }
+input, select, label { font: inherit; }
+label { display: block; margin-bottom: 10px; color: #343a40; }
+label input { width: 100%; padding: 8px; border: 1px solid #d1d9e2; border-radius: 6px; }
+button { border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { opacity: 0.9; }
+.hidden { display: none !important; }
+.modal { position: fixed; inset: 0; background: rgba(11, 31, 64, 0.55); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal-dialog { width: min(92vw, 420px); background: white; border-radius: 10px; padding: 18px; }
+.modal-actions { margin-top: 12px; display: flex; gap: 8px; justify-content: flex-end; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px 8px; border: 1px solid #dde4f0; text-align: left; }
+.badge { background: #e0e7ff; color: #2b4ad0; border-radius: 6px; padding: 3px 8px; font-size: 0.85rem; }
+.danger { background: var(--danger); color: white; }
+.success { background: #2a9d8f; color: white; }
+.footer { text-align: center; padding: 10px 0; color: var(--muted); }
+.admin-only { display: none; }
+.user-only { display: none; }
+@media (max-width: 740px) { .topbar { flex-wrap: wrap; gap: 10px; } }
